@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "KinoSwitch",
+  "version": "1.0.0",
+  "description": "Открытие текущего фильма или сериала на выбранном домене",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "KinoSwitch",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png",
+      "64": "icons/64.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.kinopoisk.ru/*",
+        "https://kinopoisk.ru/*"
+      ],
+      "js": [
+        "selection.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png",
+    "64": "icons/64.png"
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  }
+}
